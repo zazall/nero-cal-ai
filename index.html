@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07110e">
+  <meta name="description" content="NERO CAL AI، متتبع السعرات والتغذية وزيادة الوزن بطريقة بسيطة.">
+  <title>NERO CAL AI | متتبع التغذية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NERO <b>CAL AI</b><small>SMART NUTRITION</small></span></a>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="dashboard"><span>▦</span> الرئيسية</button>
+        <button class="nav-link" data-view="food"><span>＋</span> إضافة وجبة</button>
+        <button class="nav-link" data-view="progress"><span>↗</span> التقدم والوزن</button>
+        <button class="nav-link" data-view="assistant"><span>✳</span> المساعد الذكي</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="status-dot"></div><span>بياناتك محفوظة على جهازك</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">مساحة التغذية الشخصية</div><h1 id="page-title">الرئيسية</h1></div>
+        <div class="top-actions"><span class="today" id="today-label"></span><button class="avatar" title="NERO">N</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome">
+          <div><span class="pill"><i></i> خطتك اليومية</span><h2>كل يوم فرصة <em>تتقدم فيها.</em></h2><p>تابع أكلك، افهم احتياجات جسمك، وخلي تقدمك بالأرقام.</p></div>
+          <div class="welcome-art"><div class="orb"></div><span>CAL<br><b>AI</b></span></div>
+        </div>
+        <div class="section-head"><div><h3>ملخص اليوم</h3><p>السعرات والماكروز تاع نهار اليوم</p></div><button class="text-btn" data-go="food">＋ أضف وجبة</button></div>
+        <div class="stats-grid">
+          <article class="card calorie-card"><div class="card-top"><span>السعرات المستهلكة</span><span class="icon-box">◉</span></div><div class="calorie-number"><strong id="consumed">0</strong><small>kcal</small></div><div class="progress-track"><span id="calorie-bar"></span></div><div class="split"><span>المتبقي <b id="remaining">2700</b></span><span>الهدف <b id="goal-small">2700</b></span></div></article>
+          <article class="card macro-card"><div class="card-top"><span>البروتين</span><span class="macro-icon protein">P</span></div><div class="macro-value"><strong id="protein">0</strong><small> / <span id="protein-goal">130</span> g</small></div><div class="progress-track"><span id="protein-bar"></span></div><p>لبناء العضلات والتعافي</p></article>
+          <article class="card macro-card"><div class="card-top"><span>الكربوهيدرات</span><span class="macro-icon carbs">C</span></div><div class="macro-value"><strong id="carbs">0</strong><small> / <span id="carbs-goal">350</span> g</small></div><div class="progress-track"><span id="carbs-bar"></span></div><p>مصدر الطاقة اليومي</p></article>
+          <article class="card macro-card"><div class="card-top"><span>الدهون</span><span class="macro-icon fats">F</span></div><div class="macro-value"><strong id="fats">0</strong><small> / <span id="fats-goal">80</span> g</small></div><div class="progress-track"><span id="fats-bar"></span></div><p>جزء أساسي من التغذية</p></article>
+        </div>
+        <div class="content-grid">
+          <article class="card meals-card"><div class="section-head compact"><div><h3>وجبات اليوم</h3><p>كل ما سجلته اليوم</p></div><button class="icon-btn" data-go="food">＋</button></div><div id="meal-list" class="meal-list"><div class="empty-state">ما سجلت حتى وجبة اليوم. البداية تكون بلقمة، مش بمعجزة.</div></div></article>
+          <article class="card target-card"><div class="section-head compact"><div><h3>هدفك اليومي</h3><p>تقدر تبدله حسب احتياجك</p></div></div><label class="field-label" for="goal-input">السعرات المستهدفة (kcal)</label><div class="inline-field"><input id="goal-input" type="number" min="800" max="7000" value="2700"><button id="save-goal" class="primary-btn">حفظ</button></div><div class="target-note"><span>✦</span><p>الهدف مجرد تقدير أولي. راقب متوسط وزنك وعدّل السعرات تدريجياً.</p></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-food">
+        <div class="page-intro"><span class="pill"><i></i> تسجيل التغذية</span><h2>أضف واش كلّيت</h2><p>سجل الوجبة والكمية، والحساب يتحدث وحده.</p></div>
+        <div class="content-grid food-layout">
+          <article class="card form-card"><h3>وجبة جديدة</h3><form id="meal-form">
+            <label class="field-label" for="meal-name">اسم الطعام</label><input id="meal-name" required placeholder="مثال: بيض، خبز، أرز...">
+            <div class="suggestions" id="food-suggestions"></div>
+            <div class="form-row"><div><label class="field-label" for="meal-cal">السعرات (kcal)</label><input id="meal-cal" type="number" min="0" required placeholder="مثال: 250"></div><div><label class="field-label" for="meal-protein">البروتين (g)</label><input id="meal-protein" type="number" min="0" step=".1" value="0"></div></div>
+            <div class="form-row"><div><label class="field-label" for="meal-carbs">الكربوهيدرات (g)</label><input id="meal-carbs" type="number" min="0" step=".1" value="0"></div><div><label class="field-label" for="meal-fats">الدهون (g)</label><input id="meal-fats" type="number" min="0" step=".1" value="0"></div></div>
+            <label class="field-label" for="meal-quantity">الكمية / ملاحظة</label><input id="meal-quantity" placeholder="مثال: 2 بيضات أو 100غ">
+            <button class="primary-btn submit-btn" type="submit">＋ سجّل الوجبة</button>
+          </form></article>
+          <article class="card database-card"><div class="section-head compact"><div><h3>أغذية شائعة</h3><p>اضغط على الغذاء لتعبئة القيم التقريبية</p></div></div><input id="food-search" class="search-input" placeholder="ابحث عن غذاء..."><div id="food-database" class="food-database"></div><p class="tiny-note">القيم تقريبية لكل حصة معروضة. المنتجات وطريقة التحضير يبدلوا الأرقام.</p></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-intro"><span class="pill"><i></i> قياس التقدم</span><h2>التغيير يحتاج وقت واستمرارية</h2><p>سجل وزنك بنفس الظروف تقريباً، والأهم راقب الاتجاه على مدى أسابيع.</p></div>
+        <div class="content-grid progress-layout">
+          <article class="card form-card"><h3>سجل الوزن</h3><form id="weight-form"><label class="field-label" for="weight-input">الوزن بالكيلوغرام</label><input id="weight-input" type="number" min="20" max="400" step=".1" placeholder="مثال: 65.2" required><label class="field-label" for="weight-date">التاريخ</label><input id="weight-date" type="date" required><button class="primary-btn submit-btn">＋ حفظ القياس</button></form></article>
+          <article class="card chart-card"><div class="section-head compact"><div><h3>تاريخ الوزن</h3><p>آخر القياسات المسجلة</p></div></div><div id="weight-chart" class="weight-chart"><div class="empty-state">سجل أول قياس باش يظهر تقدمك هنا.</div></div><div id="weight-history" class="weight-history"></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-assistant">
+        <div class="page-intro"><span class="pill"><i></i> NERO Intelligence</span><h2>مساعدك الغذائي</h2><p>أدوات ذكية للتخطيط، مع توضيح ما هو متاح فعلياً.</p></div>
+        <div class="assistant-grid">
+          <article class="card assistant-card"><div class="assistant-symbol">✳</div><h3>تحليل صورة الطعام</h3><p>تحليل الصورة بالذكاء الاصطناعي يحتاج خدمة خلفية ومفتاح API محمي. ما راحش ندّعي أنها تخدم وهي مازالت غير مربوطة.</p><span class="status-label">قيد الإعداد</span></article>
+          <article class="card assistant-card"><div class="assistant-symbol">⌁</div><h3>حاسبة الماكروز</h3><p>الماكروز الحالية تتجمع تلقائياً من الوجبات المسجلة. عدّل هدف السعرات من الصفحة الرئيسية.</p><button class="secondary-btn" data-go="dashboard">عرض ملخص اليوم</button></article>
+          <article class="card assistant-card"><div class="assistant-symbol">⌖</div><h3>نصيحة اليوم</h3><p id="daily-tip">الثبات أهم من الكمال. سجل أكلك بصدق، حتى لو كان اليوم ماشي مثالياً.</p><span class="status-label live">متاحة</span></article>
+        </div>
+        <div class="notice"><b>ملاحظة مهمة:</b> تقدير السعرات من صورة وحدها ما يقدرش يعرف الوزن الدقيق أو كمية الزيت والمكونات المخفية. أي تحليل بصري يبقى تقدير ويحتاج مراجعتك.</div>
+      </section>
+      <footer> NERO CAL AI <span>•</span> نسخة تجريبية مجانية، بياناتك تبقى في هذا المتصفح.</footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
